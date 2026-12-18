@@ -10,6 +10,12 @@ Two exhibits and a description of the working system.  Neither exhibit was made 
 | [`order-completion/`](order-completion/) | A working prototype: a text conversation, built from a patient's chart, designed to get a health system's unfilled lab orders completed and closed by the system's own result.  Python, 257 tests, synthetic data only.  The model writes the words; the application owns the facts.  Messaging and booking are simulated.  It has not been run with real patients. | [`docs/technical-brief.md`](order-completion/docs/technical-brief.md) |
 | [`working-system/`](working-system/) | How the practice runs: one repository per venture, files as the shared memory between models and sessions, a two-model review protocol, and a ledger of what I may not claim. | [`working-system/README.md`](working-system/README.md) |
 
+## Independent research in progress
+
+[Can AI help reviewers document the movement of Ukrainian children?](humanitarian-research/README.md)
+
+A reviewer can match a published total while missing an entire group. My AI-assisted audit of the public appendix to Yale’s *Counting the Taken* shaped how I’ll test for that error. The source access check is complete. The comparison of reviewers working with and without AI is pending.
+
 ## Current AI deployment research
 
 [State-of-the-art deployment notes and proposed evaluations](research/README.md) — dated AI-assisted source review, separate from the two exhibits and working system. These notes are not evidence of work performed, tested capabilities, or real deployment.
