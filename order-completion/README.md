@@ -1,28 +1,28 @@
 # Order-completion prototype (version 5, synthetic only)
 
-A text-based application that helps patients complete outstanding lab orders with minimal operational
-intervention and explicit clinical escalation, plus a work surface for Kate to inspect and improve the patient
-experience without writing code.  Design constraint: **"Kate and an algorithm."**
+This local demo helps a patient act on an outstanding lab order. The application tracks consent, verifies when the order is complete and routes unresolved issues to a person. I used the operator view to play a patient, flag problems and define the behavior I wanted.
 
-Everything here is synthetic.  No real patient, partner, phone number, site or price appears in `data/`.
+**Start with a decision.** [A patient opts out while a text is queued](docs/engineering-decisions.md) · [What a health system would have to supply](docs/partner-data-specification.md) · [Technical brief and limitations](docs/technical-brief.md)
+
+The walkthrough uses a mock classifier, synthetic records and simulated messaging and booking. The referral queue records work locally. No clinician receives it.
 
 ## Start here
 
-Python 3.11.  Mock mode uses only the standard library and needs no credentials.  From the repository root:
+Python 3.11 or 3.12.  Mock mode uses only the standard library and needs no credentials.  From the repository root:
 
 ```bash
 cd order-completion
-python3.11 -m unittest discover -s tests -t .     # full test suite, mock mode (257 tests)
-python3.11 -m ocp demo --quiet                     # 41 scripted synthetic scenarios → PASS/FAIL ledger
-python3.11 -m ocp seed                             # fresh synthetic session: 25 interactive patients, first outreach sent
-python3.11 -m ocp serve                            # Operations page + Conversation pages on http://127.0.0.1:8765, mock mode, no cost
+python3 -m unittest discover -s tests -t .     # full test suite, mock mode (257 tests)
+python3 -m ocp demo --quiet                     # 41 scripted synthetic scenarios → PASS/FAIL ledger
+python3 -m ocp seed                             # fresh synthetic session: 25 interactive patients, first outreach sent
+python3 -m ocp serve                            # Operations page + Conversation pages on http://127.0.0.1:8765, mock mode, no cost
 ```
 
 Open http://127.0.0.1:8765 and choose an active conversation.  The demo runs the scripted scenarios and replaces the selected database, including feedback stored there.  Seed then resets the conversations for an interactive session and preserves feedback rows.  Run these commands before collecting feedback you want to keep in its original conversation.
 
-Live modes, the paid evaluations, and the cost scripts (`costs/`) are described at the end of this file.  The live-mode wrapper `bin/run.sh` expects a project virtual environment with the Anthropic SDK installed.
+See [model and staff cost scenarios](costs/workload_results.md) and [evaluation notes](eval/README.md) for the assumptions and limits of the live runs.  The live-mode wrapper `bin/run.sh` expects a project virtual environment with the Anthropic SDK installed.
 
-### What changed on Sept 23, 2026 — feed integrity; brief: internal, not included
+### Feed integrity · September 23–24, 2026
 
 - **Operating principle (Kate):** never outsource to the health system's technology team work we can do ourselves.  `ocp/feed_integrity.py`,
   reconciled the same day after Codex's first review: every partner payload arrives through a validated path (drop a file in `var/feed_inbox/`
@@ -36,7 +36,9 @@ Live modes, the paid evaluations, and the cost scripts (`costs/`) are described 
   alert).  Pickup is at-least-once with no-op replay, not exactly-once.  Operations page section **Feed integrity**; `GET /api/feed`.
   `tests/test_feed_integrity.py` (37 tests; suite now 257).
 
-### What changed in version 5 (Sept 16, 2026) — brief: internal, not included; architecture + assertions audit: `docs/architecture-v5.md`
+### Version 5 · September 16, 2026
+
+[Technical brief](docs/technical-brief.md) · [Architecture and assertions audit](docs/architecture-v5.md)
 
 - **Partner data specification** (`docs/partner-data-specification.md`, `data/schema/partner-data-v5.schema.json`, `data/examples/`):
   three tiers (minimum to initiate; needed for particular answers/actions; enrichment), each field with purpose, source,
@@ -100,7 +102,7 @@ Live modes, the paid evaluations, and the cost scripts (`costs/`) are described 
   `tests/test_v5.py` (15 tests) exercises the v5 defaults; scenario 15 now shows the walk-in choice; `cw-04`/`cw-08`
   expect `offer_slots`.  Cohort: 29 patients / 25 interactive (P-24, P-25 added for v5 scenarios).
 
-### What changed in version 4 (Sept 16, 2026) — "Claude solves the problem"; brief: internal, not included
+### Version 4 · September 16, 2026
 
 - **Clinical handoff through the partner's portal** (`Policy.clinical_handoff`, Operations setting).  Default
   **`portal_link`**: a clinical question or a request for clinical staff gets approved wording with the partner's
@@ -209,9 +211,12 @@ Export is refused unless every patient in the evidence is marked synthetic by th
 
 | Status | What |
 |---|---|
-| **Implemented and tested** (`tests/`; `python3.11 -m ocp demo`, 41/41) | **Version 5:** partner data schema and examples, fact cards with role-gated chart review, append-only order history with replacement / modification / attendance and patient-reported change reconciliation, referral records with lifecycle and gated resolution, simulated booking with four separate outcomes, feedback → versioned evaluation cases → candidate changes with release history, the v5 measures.  **Version 4:** clinical handoff modes (portal link / portal relay with a simulated portal adapter / clinician queue), clinical pause and follow-up, approved prep answers, code-decided emergency text with nearest urgent care, the operational resolver with menu-building, rules resolver and rules reviewer, live resolver and reviewer adapters (Claude; OpenAI prepared, not exercised), the unclear menu, geocoding with stored patient locations, distances on the fact sheet, out-of-area handling, the location-share page, the shadow planner, the Automation section.  **Version 3:** composer contract (fact sheet → model text → fact check → template fallback), deterministic fact writer, lab capability matching with timed-test start limits, fact-fed opener with variant assignment and variant analytics, per-action commitments (`ACTION_GUIDE`), application spend brake, Operations and Conversation pages.  **Rounds 1–2:** order import with a configurable 15–45-day overdue threshold and intended due dates; eligibility and consent rules; outreach cadence with quiet hours, pause, per-partner stale-feed holds; intent handling for locations, hours, scheduling constraints (combined, corrected, evenings-or-weekends), transport, cost, clinical questions, requests for clinical staff or a real person, fewer reminders, completion claims (in/out of network), STOP/HELP/wrong number; preferences with source, statement link and correction history; verified-directory-only offers with content-approval revalidation at send; plans that are concrete dates checked against site hours and stated time constraints; escalation queues (Kate's operational queue, partner clinician queue) with assignee, business-hour deadlines, overdue flags, accepted status; commit-before-call send protocol with ambiguous-outcome handling; inbound recovery bound to the original sender; per-conversation ceilings; decision records on every outbound; the feedback loop and task export; the HTTP dashboard and API |
+| **Implemented and tested** (`tests/`; `python3 -m ocp demo`, 41/41) | **Version 5:** partner data schema and examples, fact cards with role-gated chart review, append-only order history with replacement / modification / attendance and patient-reported change reconciliation, referral records with lifecycle and gated resolution, simulated booking with four separate outcomes, feedback → versioned evaluation cases → candidate changes with release history, the v5 measures.  **Version 4:** clinical handoff modes (portal link / portal relay with a simulated portal adapter / clinician queue), clinical pause and follow-up, approved prep answers, code-decided emergency text with nearest urgent care, the operational resolver with menu-building, rules resolver and rules reviewer, live resolver and reviewer adapters (Claude; OpenAI prepared, not exercised), the unclear menu, geocoding with stored patient locations, distances on the fact sheet, out-of-area handling, the location-share page, the shadow planner, the Automation section.  **Version 3:** composer contract (fact sheet → model text → fact check → template fallback), deterministic fact writer, lab capability matching with timed-test start limits, fact-fed opener with variant assignment and variant analytics, per-action commitments (`ACTION_GUIDE`), application spend brake, Operations and Conversation pages.  **Rounds 1–2:** order import with a configurable 15–45-day overdue threshold and intended due dates; eligibility and consent rules; outreach cadence with quiet hours, pause, per-partner stale-feed holds; intent handling for locations, hours, scheduling constraints (combined, corrected, evenings-or-weekends), transport, cost, clinical questions, requests for clinical staff or a real person, fewer reminders, completion claims (in/out of network), STOP/HELP/wrong number; preferences with source, statement link and correction history; verified-directory-only offers with content-approval revalidation at send; plans that are concrete dates checked against site hours and stated time constraints; escalation queues (Kate's operational queue, partner clinician queue) with assignee, business-hour deadlines, overdue flags, accepted status; commit-before-call send protocol with ambiguous-outcome handling; inbound recovery bound to the original sender; per-conversation ceilings; decision records on every outbound; the feedback loop and task export; the HTTP dashboard and API |
 | **Simulated** (labeled as such on screen) | The scheduler (version 5; deterministic availability, in-memory bookings); the operator/clinical-reviewer role switch; partner evidence on referrals (entered by hand); the rule extractor's stand-in for a live extractor; the portal adapter (version 4: the relayed message is stored and "sent" in memory; no health system receives it); the geocoder (a local centroid table); the model in mock mode (a deterministic rule-based classifier and a deterministic fact writer stand in; simulated attempts are labeled and cost nothing); SMS transport (nothing leaves the process); the clinician handoff (a queue row with a due time — **nobody is notified, and clicking "accept" notifies nobody either**; it records that a person took the item); the partner feed (JSON files); the clock |
-| **Exercised live on Sept 15, 2026 (synthetic patients, Kate's demo workspace)** | The live classifier (`ocp/llm/anthropic_adapter.py`): held-out intent agreement **17/19 on Claude Opus 5** ($0.05; the two misses are `willing` vs `confirm_plan` on "yeah I could do the one in bath, thursday after work maybe 5" and "Friday morning works, the Bath one").  The live writer (`ocp/llm/composer.py`): wording evaluation **10/10 on Claude Opus 5** and **10/10 on Claude Sonnet 5**, and **20/20 openers** with zero fact-check fallbacks on Opus 5, re-run after the Codex closing review against the **allowlist** fact check (every day, time, number, proper noun, address, lab word, provider mention and clinical/price word must trace to the fact sheet or the patient's words; per-action commitments are anchors).  Total spent building, reviewing and evaluating version 3: about $2.75.  The run logs are not included in this portfolio.md` §3 (vendor portal APIs, the Census geocoder, BAA/model eligibility, prices); that chart review by an operator is acceptable to a partner's privacy office; that "documented reason, quoted" satisfies patients; that a health system will accept the portal-link handoff as "not jamming the portal" (it is the patient writing, as today) and later the relay; that the resolver's menus cover most real dead ends; that the planner's shadow agreement is high enough to promote; that the live results hold on real patient language (the held-out set is 19 synthetic replies written by the people who wrote the prompt; the wording set is 10 synthetic threads); that patients reply to the opener at all (variant analytics exist, data does not); the out-of-area lookup ("I'm in Florida") is not built; real reply and escalation rates; human minutes per patient; that the economics hold (all workload rates are assumptions); that this produces measurable completion lift |
+| **September 15 live model run on synthetic inputs** | The classifier agreed with 17 of 19 held-out labels on Opus 5. Both Opus 5 and Sonnet 5 passed the 10 wording cases. All 20 Opus 5 opening messages passed the fact check without fallback. The people who wrote the prompts also wrote these small test sets. Run logs remain private. |
+| **September 23 limitation** | The API rejected 55 classifier requests because the structured output schema was too complex. [Evaluation record](eval/emergency_screen_cases.md). The mock walkthrough does not establish current live model performance. |
+| **Partner decisions** | The partner would need to approve access, messaging, scheduling and the people responsible for chart review and clinical follow-up. [Partner specification](docs/partner-data-specification.md). |
+| **Still unknown** | Real response and escalation rates, human minutes per patient, coverage of patients outside the service area, performance on patient language, operating cost and incremental completion. [Architecture and limitations](docs/architecture-v5.md). |
 
 ## Layout
 

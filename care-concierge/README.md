@@ -4,6 +4,8 @@
 
 **Illustrative economics.** This hypothetical case uses public benchmarks and fictional inputs. It contains no company or patient data. The pilot hasn’t been run.
 
+[Read the investment memo](investment-memo.md) · [Explore the assumptions in the offline calculator](handoff-calculator.html)
+
 A pharmacy confirms a prescription is ready. The patient has no way to get there. At the shift change, someone sees “ready” and closes the case. The patient still needs the medication.
 
 **I’d fix ownership first.** Then I’d test whether AI drafting adds enough value to justify its cost.
@@ -78,6 +80,6 @@ Assuming 90% collection and $10 in added expense per qualifying patient-month, e
 
 I’d ask where the freed minutes went. Did overtime fall? Did more patients receive medication, or did documentation improve? I’d audit open and closed cases, repeat contacts and escalations. A consequential false summary, wrong-patient disclosure or missed urgent escalation would pause the feature immediately.
 
-**At 50% usable time, labor savings alone wouldn’t justify buying the AI feature. I’d keep the structured queue.** If the 30 additional confirmed receipts hold up, the remaining $165.38 monthly cost works out to **$5.51 per extra confirmation** before setup. That’s the price I’d ask the team to weigh against other ways to help patients get their medication.
+**At 50% usable time, labor savings alone wouldn’t justify buying the AI feature. I’d keep the structured queue.** If the 30 additional confirmed receipts hold up, the remaining &#36;165.38 monthly cost works out to **$5.51 per extra confirmation** before setup. That’s the price I’d ask the team to weigh against other ways to help patients get their medication.
 
 [Back to the operator portfolio](../README.md)

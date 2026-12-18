@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Does AI pay for the handoff? | Kate Casaday</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#16332e; --green:#075e51; --dim:#47605a; --rule:#c9d5ce; --paper:#f5f6f1; --rust:#983f20; }
+body {margin:0; background:var(--paper); color:var(--ink); font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums}
+main {max-width:1120px; margin:auto; padding:27px 32px}
+header, .line {display:flex; align-items:center; justify-content:space-between; gap:14px}
+header {border-bottom:1px solid var(--rule); padding-bottom:15px}
+.eyebrow, button {font-family:inherit; font-size:.76rem; font-weight:650; letter-spacing:.075em; text-transform:uppercase}
+button {background:none; border:1px solid var(--green); color:var(--green); border-radius:5px; padding:9px 13px; cursor:pointer}
+button:hover {background:#e0eae3}
+h1,h2,p,dl,dd {margin:0}
+h1 {font:normal clamp(2rem,4.4vw,3.45rem)/1.1 Georgia,serif; letter-spacing:-.03em; margin:23px 0 9px}
+h2 {font-size:1.08rem; line-height:1.28}
+.intro, small, .note, footer {color:var(--dim)}
+.grid {display:grid; grid-template-columns:minmax(305px, .86fr) minmax(0,1.6fr); gap:26px; margin:25px 0}
+aside, .box {background:white; border:1px solid var(--rule); padding:22px; border-radius:8px}
+aside {align-self:start}
+label {display:grid; grid-template-columns:1fr 96px; gap:12px; align-items:center; padding:9px 0; border-bottom:1px solid #e4eae4; font-size:.9rem}
+input {padding-inline:6px; min-width:0; width:100%; font-family:inherit; font-size:1rem; font-weight:600; font-variant-numeric:tabular-nums; color:#164f6a; background:#eff6f9; border:1px solid #c0d5df; border-radius:4px; padding:7px 5px 7px 2px; text-align:right}
+input:focus,button:focus-visible {outline:2px solid #15705d; outline-offset:2px}
+input:invalid {border-color:var(--rust)}
+h2 + label {margin-top:10px}
+aside .note {font-size:.82rem; margin-top:14px}
+#message {color:var(--rust); font-weight:bold; margin-top:12px}
+.hero {background:#103f37; color:white; padding:24px; border-radius:8px 8px 0 0}
+.hero .eyebrow {color:#bce4d8}
+#net {font:normal clamp(2rem,4vw,3.15rem)/1.25 Georgia,serif; margin:6px 0 9px; overflow-wrap:anywhere}
+#insight {font-size:.94rem; color:#f2f7f3}
+.box {border-radius:0 0 8px 8px}
+dl {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 18px}
+dt {font-size:.82rem; color:var(--dim)}
+dd {font-size:1.22rem; font-weight:650; overflow-wrap:anywhere}
+h2.stripe {margin:18px 0 8px; border-top:1px solid var(--rule); padding-top:17px}
+.bar {height:9px; background:#efede5; border-radius:3px; margin:4px 0 12px; overflow:hidden}
+.bar i {height:100%; display:block; background:#198471}
+#costbar {background:#bb603b}
+.line {font-size:.89rem; flex-wrap:wrap}
+.note {font-size:.87rem}
+footer {font-size:.84rem; border-top:1px solid var(--rule); padding-top:15px}
+footer p+p {margin-top:7px}
+@media(max-width:780px){main{padding:17px 14px}.grid{grid-template-columns:minmax(0,1fr);gap:14px}aside,.hero,.box{padding:17px}label{padding:7px 0}button{padding:8px}}
+@media print {body {background:white}main {padding:0}.grid{grid-template-columns:35% 1fr;gap:12px}aside,.hero,.box{padding:12px}button{display:none}.hero,.hero .eyebrow,#insight{background:white;color:#16332e}.bar{print-color-adjust:exact}label{padding:4px 0}input{padding:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">Kate Casaday &nbsp; / &nbsp; Care operations</span><button type="button" id="reset">Reset example</button></header>
+<h1>Does AI pay for the handoff?</h1>
+<p class="intro">Compare a structured handoff with the same workflow plus AI drafting. Change any blue field to test a different assumption.</p>
+<noscript>This calculator needs JavaScript enabled in your browser.</noscript>
+<div class="grid">
+<aside>
+<h2>Operating assumptions</h2>
+<form id="assumptions" autocomplete="off">
+<label>Eligible episodes per month<input required id="volume" type="number" min="1" max="10000000" step="1" value="1500"></label>
+<label>Net seconds saved per episode<input required id="seconds" type="number" min="-36000" max="36000" step="any" value="60"></label>
+<label>Share of time put to use (%)<input required id="share" type="number" min="0" max="100" step="any" value="75"></label>
+<label>Staff cost per hour ($)<input required id="rate" type="number" min="0" max="10000" step="any" value="34.77"></label>
+<label>One-time setup ($)<input required id="setup" type="number" min="0" max="100000000" step="any" value="3300"></label>
+<label>Added monthly cost ($)<input required id="fee" type="number" min="0" max="100000000" step="any" value="600"></label>
+<label>Confirmed receipt without AI (%)<input required id="base" type="number" min="0" max="100" step="any" value="68"></label>
+<label>Confirmed receipt with AI (%)<input required id="assisted" type="number" min="0" max="100" step="any" value="70"></label>
+</form>
+<p class="note">Include review, corrections and unused drafts when estimating time. Enter negative seconds if drafting adds work. Include usage fees and oversight in monthly cost.</p>
+<p role="alert" id="message" hidden>Enter a valid number in each highlighted field to update the model.</p>
+</aside>
+<section id="outputs" aria-live="polite" aria-atomic="true">
+<div class="hero"><p class="eyebrow">Year one · capacity value less cost</p><p id="net"></p><p id="insight"></p></div>
+<div class="box">
+<dl>
+<div><dt>Monthly value after fees</dt><dd id="monthly"></dd></div>
+<div><dt>Simple payback</dt><dd id="payback"></dd></div>
+<div><dt>First-year return on capacity</dt><dd id="roi"></dd></div>
+<div><dt>Seconds needed for 12-month payback</dt><dd id="secondsNeeded"></dd></div>
+</dl>
+<h2 class="stripe">Where the value comes from</h2>
+<div class="line"><span id="valueLabel">Usable capacity</span><b id="benefit"></b></div>
+<div class="bar" aria-hidden="true"><i id="benefitbar"></i></div>
+<div class="line"><span>Setup and 12 months of fees</span><b id="cost"></b></div>
+<div class="bar" aria-hidden="true"><i id="costbar"></i></div>
+<h2 class="stripe">Patient benefit</h2>
+<p id="result"></p>
+</div>
+</section>
+</div>
+<footer>
+<p><b>Illustrative model · December 2026.</b> The $34.77 hourly cost is the September 2026 <a style="color:inherit" href="https://www.bls.gov/news.release/archives/ecec_12162026.htm">BLS benchmark</a> for administrative support in private health care and social assistance, including benefits. All other defaults are assumptions. Changes stay in this browser session.</p>
+<p>Capacity value = annual eligible episodes × net seconds saved ÷ 3,600 × usable share × hourly cost. Extra workload is charged in full. Simple payback assumes stable monthly performance. Break-even seconds round up. No payroll reduction, new revenue or reimbursement is assumed.</p>
+</footer>
+</main>
+<script>
+const byId = key => document.getElementById(key);
+const show = (key, text) => { byId(key).textContent = text; };
+const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'});
+const money = num => usd.format(Math.abs(num)<0.005?0:Number(num.toFixed(8)));
+const count = num => num.toLocaleString('en-US',{maximumFractionDigits:2});
+const form = byId('assumptions');
+function update() {
+  const ok = form.checkValidity();
+  byId('message').hidden = ok;
+  byId('outputs').hidden = !ok;
+  if (!ok) return;
+  const {volume,seconds,share,rate,setup,fee,base,assisted} =
+    Object.fromEntries(Array.from(form.elements, e=>[e.id,e.valueAsNumber]));
+  const hrs = 12*volume*seconds/3600*(seconds<0 ? 1 : share/100);
+  const benefit = hrs*rate, cost = setup+12*fee;
+  const zero = n => Math.abs(n)<1e-8 ? 0 : n;
+  const net = zero(benefit-cost), monthly = zero(benefit/12-fee);
+  const growth = 12*volume*(assisted-base)/100;
+  const perSecond = 12*volume/3600*share/100*rate;
+  show('net', money(net));
+  show('monthly',money(monthly));
+  show('insight',net<0 ? 'Staff capacity falls short of the first-year cost. Would better patient follow-up justify the difference?' :
+        net>0 ? 'Capacity covers the first-year cost. Verify that the released time can be used and that patient care holds up.' :
+        'The capacity value covers the first-year cost exactly. Check whether the result holds across shifts.');
+  show('payback', monthly<0 || (monthly===0 && setup>0) ? 'No payback' :
+       setup===0 ? 'No setup cost' : (setup/monthly).toLocaleString('en-US',{maximumFractionDigits:1})+' months');
+  show('roi',cost ? (net/cost*100).toFixed(1)+'%' : 'No investment');
+  show('secondsNeeded',!cost?'0 sec':!perSecond?'No break-even':count(Math.ceil(cost/perSecond-1e-9))+' sec');
+  show('benefit',money(benefit));
+  show('valueLabel',count(Math.abs(hrs))+(hrs<0?' additional staff hours':' usable hours per year'));
+  show('cost',money(cost));
+  const scale=Math.max(Math.abs(benefit),cost,0.01);
+  byId('benefitbar').style.width=Math.abs(benefit)/scale*100+'%';
+  byId('benefitbar').style.backgroundColor=benefit<0?'#bb603b':'#198471';
+  byId('costbar').style.width=cost/scale*100+'%';
+  show('result',growth>0 ? count(growth)+' additional confirmed receipts per year. '+(net<0 ?
+       'After crediting usable time, each extra confirmation costs '+money(-net/growth)+' in year one.' :
+       'Capacity value covers the full cost in this scenario.') :
+       growth<0 ? count(-growth)+' fewer confirmed receipts per year. Investigate the decline before expanding.' :
+       'No increase in confirmed receipt. There is no additional outcome to price.');
+}
+form.addEventListener('input',update);
+form.addEventListener('submit',e=>e.preventDefault());
+byId('reset').addEventListener('click',()=>{form.reset();update();});
+update();
+</script>
+</body>
+</html>
