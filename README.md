@@ -10,6 +10,12 @@ Two exhibits and a description of the working system.  Neither exhibit was made 
 | [`order-completion/`](order-completion/) | A working prototype: a text conversation, built from a patient's chart, designed to get a health system's unfilled lab orders completed and closed by the system's own result.  Python, 257 tests, synthetic data only.  The model writes the words; the application owns the facts.  Messaging and booking are simulated.  It has not been run with real patients. | [`docs/technical-brief.md`](order-completion/docs/technical-brief.md) |
 | [`working-system/`](working-system/) | How the practice runs: one repository per venture, files as the shared memory between models and sessions, a two-model review protocol, and a ledger of what I may not claim. | [`working-system/README.md`](working-system/README.md) |
 
+## Care concierge case study
+
+[Does AI add value after you fix the handoff?](care-concierge/README.md)
+
+I designed a hypothetical pilot to separate the value of a better handoff from the value of AI drafting. The illustrative economics use public labor and Medicare benchmarks to ask how much staff time a team would need to put back to work for the investment to pay off.
+
 ## Independent research in progress
 
 [Can AI help reviewers document the movement of Ukrainian children?](humanitarian-research/README.md)
