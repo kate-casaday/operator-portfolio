@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two buyers, one monitoring program · Kate Casaday</title>
+<style>
+:root{--paper:#f4f6f1;--ink:#173d37;--sub:#485f5a;--line:#ccd8d0;--teal:#0b695c;--slate:#4b6278;--rust:#97391e;--tint:#e4f1ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:22px 32px 35px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+header,.tools,.scenarios,.row,.track-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.track-label{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 12px}
+.eyebrow,legend{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em}
+button, input{font:inherit}
+button{background:transparent;border:1px solid #879e94;border-radius:6px;padding:7px 12px;color:var(--ink);font-size:.85rem;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--teal);background:var(--tint)}
+button[aria-pressed="true"]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #158174;outline-offset:2px}
+h1{font:normal clamp(2rem,4.3vw,3.45rem)/1.12 Georgia,serif;letter-spacing:-.038em;margin:20px 0 6px}
+h2{font-size:1.05rem;line-height:1.35}
+.intro,.note,footer,dt{color:var(--sub)}
+.scenarios{margin:18px 0 6px;gap:7px}
+#scenario{margin-bottom:16px}
+#summary{display:none}
+.scenarios .eyebrow{margin-right:5px}
+.workspace{display:grid;grid-template-columns:minmax(326px, .88fr) minmax(0,1.8fr);gap:22px;align-items:start}
+.box, .decision, .buyer{background:white;border:1px solid var(--line);border-radius:10px;padding:20px}
+.stack{display:grid;gap:14px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.buyer{border-top:5px solid var(--teal);overflow-wrap:anywhere}
+.buyer.second{border-top-color:var(--slate)}
+.big{font:normal clamp(1.7rem,3.35vw,2.75rem)/1.22 Georgia,serif;letter-spacing:-.03em;margin-top:8px}
+.positive{color:var(--teal)}
+.negative{color:var(--rust)}
+.note{font-size:.845rem}
+.buyer .note{margin:3px 0 12px}
+dl div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:.875rem;border-top:1px solid #e3eae5;padding:7px 0}
+dl div:last-child{padding-bottom:0}
+dd{font-weight:650}
+.decision{background:var(--ink);color:white;line-height:1.45;border:none}
+.decision .eyebrow{color:#b3d9c8;margin-bottom:6px}
+.decision h2{font-family:Georgia,serif;font-size:1.36rem;font-weight:normal;line-height:1.34}
+.decision p:last-child{margin-top:7px;font-size:.9rem;color:#dfefe9}
+fieldset{margin:0 0 16px;padding:0;border:none;min-width:0}
+fieldset:last-of-type{margin-bottom:10px}
+legend{padding:0 0 3px;width:100%;color:var(--teal)}
+label{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e8ede9;font-size:.87rem}
+input{width:100%;min-width:0;text-align:right;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;padding:6px 4px;color:#164c6b;background:#eff6fa;border:1px solid #cadce6;border-radius:5px}
+input:invalid{border-color:var(--rust);background:#fdf1eb}
+[hidden]{display:none!important}
+#error{padding:20px;background:white;color:var(--rust);border:1px solid var(--rust);border-radius:8px}
+.breakdown .row{padding-bottom:9px}
+.track-label{margin:6px 0 4px;font-size:.89rem;gap:4px}
+.bar{height:11px;border-radius:2px;background:#e6ebe7;margin-bottom:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+#hospitalBar{background:var(--slate)}
+#costBar{background:#987545}
+#timing{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+#costDetails{margin-top:12px}
+details{margin:20px 0 14px;border-block:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:.895rem;margin-top:10px;max-width:100ch}
+footer{font-size:.82rem}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}form.box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}fieldset{margin:0}fieldset:first-of-type{grid-row:span 2}form .note{grid-column:1/-1}.big{font-size:2.2rem}}
+@media(max-width:650px){main{padding:16px 13px}header .eyebrow{font-size:.63rem}.tools{gap:5px}button{font-size:.79rem;padding:7px 9px}.box,.buyer,.decision{padding:15px}.scenarios .eyebrow{width:100%}form.box{display:block}fieldset{margin-bottom:16px}.cards{gap:9px}.buyer{padding:12px}.big{font-size:clamp(1.2rem,5.8vw,1.9rem)}.buyer h2{font-size:.96rem}.note,dl div{font-size:.82rem}.buyer dl div{display:block}h1{margin-top:14px}.decision h2{font-size:1.14rem}}
+@media screen and (max-width:900px){
+  .workspace{gap:14px}
+  .stack{grid-row:1}
+  form.box{grid-row:2}
+  #summary{display:block;grid-column:1/-1;position:sticky;top:0;align-self:start;padding:10px 6px;background:var(--ink);color:white;font-size:.82rem;text-align:center;font-weight:bold;border-radius:4px;margin-bottom:10px;z-index:1}
+  input{scroll-margin-top:84px}
+}
+@media screen{
+  #output[hidden]{display:grid!important;visibility:hidden}
+  #error{grid-column:2;grid-row:1;z-index:1}
+  #output{grid-column:2;grid-row:1}
+}
+@media screen and (max-width:900px){
+  #error,#output{grid-column:1;grid-row:1}
+}
+@media print{body{background:white;font-size:13px}main{padding:0}.tools,.scenarios{display:none}h1{font-size:30px}.intro{margin-bottom:12px}.workspace{grid-template-columns:35% 1fr;gap:9px}.stack,form.box{grid-row:1}.stack{grid-column:2}form.box{display:block;grid-column:1}.box,.buyer,.decision{padding:10px}.big{font-size:23px}.decision,.decision .eyebrow,.decision p:last-child{background:white;color:var(--ink)}.decision{border:1px solid var(--ink)}.bar,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}input,label{font-size:12px;padding:4px}label{grid-template-columns:1fr 72px}details{display:none}footer{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="eyebrow">Kate Casaday &nbsp; / &nbsp; Buyer economics</span>
+<div class="tools"><button id="reset" type="button">Reset</button><button id="print" type="button">Print</button></div>
+</header>
+<h1>Two buyers, one monitoring program</h1>
+<p class="intro">The same reduction in admissions can produce two different financial decisions. All figures are fictional.</p>
+<nav class="scenarios" aria-label="Try a scenario">
+<span class="eyebrow">Try a scenario</span>
+<button type="button" data-case="base" aria-pressed="true">Base case</button>
+<button type="button" data-case="lower" aria-pressed="false">15% effect</button>
+<button type="button" data-case="staff" aria-pressed="false">Double staff time</button>
+<button type="button" data-case="capacity" aria-pressed="false">High demand for beds</button>
+</nav>
+<p id="scenario" class="note"></p>
+<div class="workspace">
+<form id="inputs" class="box" autocomplete="off">
+<div id="summary"></div>
+<fieldset><legend>Shared assumptions</legend>
+<label>Patients for 12 months<input type="number" id="patients" min="1" max="1000000" step="1" value="400" required></label>
+<label>Admissions per 100 patients per year, current care<input type="number" id="rate" min="0" max="1000" step="any" value="60" required></label>
+<label>Relative reduction (%)<input type="number" id="effect" min="0" max="100" step="any" value="20" required></label>
+<label>Monthly fee per patient ($)<input type="number" id="price" min="0" max="100000" step="any" value="45" required></label>
+<label>Staff minutes per patient per month<input type="number" id="minutes" min="0" max="10000" step="any" value="15" required></label>
+<label>Staff cost per hour ($)<input type="number" id="wage" min="0" max="10000" step="any" value="60" required></label>
+<label>One-time setup ($)<input type="number" id="setup" min="0" max="1000000000" step="any" value="36000" required></label>
+</fieldset>
+<fieldset><legend>Risk contract</legend>
+<label>Eligible savings per avoided admission ($)<input type="number" id="savings" min="0" max="1000000" step="any" value="15000" required></label>
+<label>Buyer’s share (%)<input type="number" id="share" min="0" max="100" step="any" value="50" required></label>
+<label>Months to payment after year end<input type="number" id="delay" min="0" max="120" step="1" value="6" required></label>
+</fieldset>
+<fieldset><legend>Hospital</legend>
+<label>Net value per avoided admission ($)<input type="number" id="capacity" min="-1000000" max="1000000" step="any" value="3000" required></label>
+</fieldset>
+<p class="note">Use avoided variable costs plus likely contribution from replacement activity, less lost payment. This amount can be negative.</p>
+</form>
+<p id="error" role="alert" hidden>Check the highlighted assumptions. Every field needs a value within its stated range. Counts of patients and months must be whole numbers.</p>
+<section class="stack" id="output" aria-live="polite" aria-atomic="true">
+<div class="cards">
+<article class="buyer">
+<h2>Risk contract</h2>
+<p class="big" id="riskNet"></p><p class="note">Net value of year one</p>
+<dl><div><dt>Retained per admission</dt><dd id="riskUnit"></dd></div>
+<div><dt>Return on cost</dt><dd id="riskRoi"></dd></div>
+<div><dt>Break-even reduction</dt><dd id="riskBreak"></dd></div>
+<div><dt>Max. monthly fee per patient</dt><dd id="riskFee"></dd></div></dl>
+</article>
+<article class="buyer second">
+<h2>Hospital</h2>
+<p class="big" id="hospitalNet"></p><p class="note">Net value of year one</p>
+<dl><div><dt>Retained per admission</dt><dd id="hospitalUnit"></dd></div>
+<div><dt>Return on cost</dt><dd id="hospitalRoi"></dd></div>
+<div><dt>Break-even reduction</dt><dd id="hospitalBreak"></dd></div>
+<div><dt>Max. monthly fee per patient</dt><dd id="hospitalFee"></dd></div></dl>
+</article>
+</div>
+<div class="decision"><p class="eyebrow">What the assumption implies</p><h2 id="question"></h2><p id="judgment"></p></div>
+<div class="box breakdown">
+<div class="row"><h2>First-year value and cost</h2><span class="note">USD · separate buyer views</span></div>
+<div class="track-label"><span>Risk contract benefit</span><b id="riskTotal"></b></div>
+<div class="bar" aria-hidden="true"><i id="riskBar"></i></div>
+<div class="track-label"><span id="hospitalLabel">Hospital benefit</span><b id="hospitalTotal"></b></div>
+<div class="bar" aria-hidden="true"><i id="hospitalBar"></i></div>
+<div class="track-label"><span>Program cost to either buyer</span><b id="costTotal"></b></div>
+<div class="bar" aria-hidden="true"><i id="costBar"></i></div>
+<p class="note" id="costDetails"></p>
+<p id="timing"></p>
+</div>
+</section>
+</div>
+<details><summary>Calculation method and limits</summary>
+<p>Expected admissions = patients × annual admissions per 100 ÷ 100. Multiply by the relative reduction to estimate avoided admissions. Expected counts may be fractional. No clinical effect has been established.</p>
+<p>Program cost = setup + 12 × patients × (monthly fee + staff minutes ÷ 60 × hourly cost). Count only work incremental to existing care. A year of continuous enrollment is assumed.</p>
+<p>Each buyer values the same avoided admissions independently. The contract buyer retains eligible savings multiplied by its contractual share. The hospital uses its own net contribution. A negative hospital value represents a loss. The bars compare magnitudes. Never add the two buyers’ benefits.</p>
+<p>Net value = buyer benefit less program cost. Return on cost = net value ÷ cost. Break-even reduction = program cost ÷ (expected admissions × retained value per admission). A threshold above 100% is unreachable. Displayed percentages and expected counts are rounded. A nonpositive retained value cannot cover positive costs. The maximum monthly fee is the value remaining after staff and setup, divided by patient-months, rounded down to cents.</p>
+<p>This model assumes a simple proportional contract with one settlement after a single 12-month service year. It excludes discounting, financing, risk corridors, quality gates, other reimbursement and changes in case mix. Staff costs can include existing capacity. A purchase decision needs the actual contract, budget and evidence of clinical effect.</p>
+</details>
+<footer>Illustrative model by Kate Casaday. Assumptions stay on this device. No network connection or patient data required.</footer>
+<noscript>Please enable JavaScript to calculate the two scenarios.</noscript>
+</main>
+<script>
+'use strict';
+
+function calculate(x) {
+  const months = 12 * x.patients;
+  const baseline = x.patients * x.rate / 100;
+  const avoided = baseline * x.effect / 100;
+  const fees = months * x.price;
+  const hours = months * x.minutes / 60;
+  const labor = hours * x.wage;
+  const cost = fees + labor + x.setup;
+
+  function buyer(unit) {
+    const benefit = avoided * unit;
+    const remainder = benefit - labor - x.setup;
+    const net = benefit - cost;
+    const threshold = cost === 0 ? 0 :
+      baseline > 0 && unit > 0 ? 100 * cost / (baseline * unit) : null;
+    return {
+      unit, benefit, net,
+      roi: cost > 0 ? 100 * net / cost : null,
+      threshold,
+      fee: remainder < -1e-7 ? null : Math.floor(Math.max(0, remainder) * 100 / months + 1e-9) / 100
+    };
+  }
+  return {baseline, avoided, fees, hours, labor, cost,
+    risk: buyer(x.savings * x.share / 100), hospital: buyer(x.capacity)};
+}
+
+const el = id => document.getElementById(id);
+const form = el('inputs');
+const fields = Array.from(form.querySelectorAll('input'));
+const choices = Array.from(document.querySelectorAll('[data-case]'));
+const formats = {};
+function number(n, decimals = 2, fixed = false) {
+  const key = decimals + '/' + fixed;
+  if (!formats[key]) formats[key] = new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: decimals, minimumFractionDigits: fixed ? decimals : 0
+  });
+  return formats[key].format(n);
+}
+function money(n, signed = false, cents = false) {
+  const sign = n < -1e-7 ? '−' : signed && n > 1e-7 ? '+' : '';
+  return sign + '$' + number(Math.abs(n), 2, cents);
+}
+function put(id, value) { el(id).textContent = value; }
+function drawBuyer(key, b) {
+  put(key + 'Net', money(b.net, true));
+  el(key + 'Net').className = 'big ' + (b.net < -1e-7 ? 'negative' : b.net > 1e-7 ? 'positive' : '');
+  put(key + 'Unit', money(b.unit));
+  put(key + 'Roi', b.roi === null ? 'No cost' : number(b.roi, 1) + '%');
+  let threshold = 'Unreachable';
+  if (b.threshold !== null && b.threshold <= 100 + 1e-10) {
+    threshold = b.threshold === 0 && b.unit < 0 ? 'Only at 0% effect' : number(b.threshold) + '%';
+  }
+  put(key + 'Break', threshold);
+  put(key + 'Fee', b.fee === null ? 'Loss even at $0' : money(b.fee, false, true));
+}
+function drawBar(key, value, scale) {
+  put(key + 'Total', money(value));
+  el(key + 'Bar').style.width = (100 * Math.abs(value) / scale) + '%';
+}
+function render() {
+  const invalid = fields.find(field => !field.validity.valid || !Number.isFinite(field.valueAsNumber));
+  el('error').hidden = !invalid;
+  el('output').hidden = !!invalid;
+  if (invalid) {
+    put('error', invalid.labels[0].textContent.trim() + ' requires ' +
+      (invalid.step === '1' ? 'a whole number' : 'a number') + ' between ' +
+      number(+invalid.min) + ' and ' + number(+invalid.max) + '.');
+    put('summary', el('error').textContent);
+    return;
+  }
+
+  const x = {};
+  fields.forEach(field => { x[field.id] = field.valueAsNumber; });
+  const m = calculate(x);
+  drawBuyer('risk', m.risk);
+  drawBuyer('hospital', m.hospital);
+  put('summary', 'Net value · Risk ' + money(m.risk.net, true) + '  /  Hospital ' + money(m.hospital.net, true));
+  put('question', m.baseline === 0 ? 'No admissions are expected under current care.' : number(m.avoided) + ' fewer admissions out of ' + number(m.baseline) +
+    ' expected under current care (' + number(x.effect) + '% assumed reduction).');
+  const risk = m.risk.net >= -1e-7;
+  const hospital = m.hospital.net >= -1e-7;
+  const decision = risk
+    ? hospital ? 'Either buyer could cover the cost.' : 'Only the risk contract would cover the cost.'
+    : hospital ? 'Only the hospital would cover the cost.' : 'Neither buyer would cover the cost.';
+  const test = m.baseline === 0 ? 'Confirm who is eligible and measure their admission rate before estimating the effect.' :
+    x.capacity < 0 ? 'The hospital would lose value with each avoided admission. Check lost revenue and the use of freed beds.' :
+    !risk && !hospital ? 'Check the price and staff workload before proposing a pilot.' :
+    'What evidence would show this improvement over existing care, and who would handle each alert?';
+  put('judgment', decision + ' ' + test);
+
+  const scale = Math.max(m.risk.benefit, Math.abs(m.hospital.benefit), m.cost) || 1;
+  drawBar('cost', m.cost, scale);
+  drawBar('risk', m.risk.benefit, scale);
+  drawBar('hospital', m.hospital.benefit, scale);
+  put('hospitalLabel', m.hospital.benefit < 0 ? 'Hospital loss' : 'Hospital benefit');
+  el('hospitalBar').style.backgroundColor = m.hospital.benefit < 0 ? 'var(--rust)' : 'var(--slate)';
+  put('costDetails', money(m.fees) + ' in fees + ' + money(m.labor) + ' for ' +
+    number(m.hours) + ' staff hours + ' + money(x.setup) + ' for setup.');
+  const settlement = m.risk.benefit > 0
+    ? 'The assumed contract payment of ' + money(m.risk.benefit) + ' arrives at the end of month ' + (12 + x.delay) + '.'
+    : 'These assumptions produce no contract payment.';
+  put('timing', settlement + ' The first year uses ' + money(m.cost) +
+    ' in resources. Separate new cash expenses from existing staff time before budgeting.');
+}
+
+const scenarios = {
+  base: [{}, 'Both buyers fund the same service in separate scenarios. The assumed reduction is 20%.'],
+  lower: [{effect: 15}, 'The reduction in admissions falls from 20% to 15%. Program costs stay the same.'],
+  staff: [{minutes: 30}, 'Staff time rises from 15 to 30 minutes per patient each month. The assumed reduction stays at 20%.'],
+  capacity: [{capacity: 8000}, 'The hospital can fill more freed beds. Net value per avoided admission rises from $3,000 to $8,000.']
+};
+function select(name) {
+  choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.case === name)));
+  if (name) {
+    form.reset();
+    const [overrides, description] = scenarios[name];
+    Object.keys(overrides).forEach(id => { el(id).valueAsNumber = overrides[id]; });
+    put('scenario', description);
+  } else {
+    put('scenario', 'Using your assumptions. Choose a scenario to replace them with its defaults.');
+  }
+  render();
+}
+choices.forEach(button => button.addEventListener('click', () => select(button.dataset.case)));
+el('reset').addEventListener('click', () => select('base'));
+el('print').addEventListener('click', () => window.print());
+form.addEventListener('input', () => select(null));
+form.addEventListener('submit', event => event.preventDefault());
+select('base');
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">What 48 avoided admissions would be worth</title>
+  <desc id="desc">Illustrative first-year program cost of 324,000 dollars. A risk contract retains 360,000 dollars, 36,000 above cost. Hospital operations retain 144,000 dollars, 180,000 below cost.</desc>
+  <rect width="920" height="320" rx="12" fill="#f4f6f1"/>
+  <g font-family="Arial, sans-serif" fill="#193f38">
+    <text x="30" y="40" font-size="16" font-weight="bold" letter-spacing="1.9">ILLUSTRATIVE  /  YEAR ONE</text>
+    <text x="30" y="80" font-size="30" font-weight="bold">What 48 avoided admissions would be worth</text>
+    <g font-size="17" font-weight="bold">
+      <text x="677.6" y="121" text-anchor="middle">Cost  $324,000</text>
+      <text x="885" y="121" text-anchor="end">Net value</text>
+    </g>
+    <rect x="224" y="143" width="504" height="42" fill="#0d695d" rx="4"/>
+    <rect x="224" y="207" width="201.6" height="42" fill="#556d81" rx="4"/>
+    <line x1="677.6" x2="677.6" y1="130" y2="259" stroke="#f4f6f1" stroke-width="5"/>
+    <line x1="677.6" x2="677.6" y1="130" y2="259" stroke="#183f38" stroke-width="2" stroke-dasharray="5 4"/>
+    <g font-size="20" font-weight="bold">
+      <text x="30" y="171">Risk contract</text><text x="30" y="235">Hospital</text>
+      <text fill="white" x="240" y="171">$360,000</text><text fill="white" x="240" y="235">$144,000</text>
+      <text x="885" y="171" text-anchor="end" fill="#08695a">+$36,000</text>
+      <text x="885" y="235" text-anchor="end" fill="#9e4129">−$180,000</text>
+    </g>
+    <text x="30" y="293" font-size="17" fill="#42615a">Each bar shows the value to one buyer. The two amounts cannot be added together.</text>
+  </g>
+</svg>

@@ -8,6 +8,7 @@ I’m interested in what a team can do with AI that it couldn’t afford to do b
 
 | If you’re assessing… | Read first | Look closer |
 |---|---|---|
+| **A sales conversation** | [Would two CFOs buy the same monitoring program?](buyer-economics/README.md) How I coached a medical device sales team. | [Test the buyer economics](buyer-economics/README.md#try-the-model) · [Try the CFO rehearsal](buyer-economics/cfo-rehearsal.md) |
 | **An investment** | [Would I pay for AI drafts?](care-concierge/investment-memo.md) An illustrative CFO memo and calculator. | [How I value a change under different contracts](operating-method/05-per-program-value-method.md) |
 | **A health system rollout** | [Two platforms, two decisions](enterprise-rollouts/README.md) How I led implementation and product. | [What I’d ask a partner before launch](order-completion/docs/partner-data-specification.md) |
 | **An AI product** | [What happens when a patient changes their mind?](order-completion/docs/engineering-decisions.md) Three decisions you can check in the code. | [Run the lab order prototype](order-completion/README.md) |
